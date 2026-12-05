@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  /* grays */
+  --color-black-100: #0a0e15;
+  --color-black-90: #212631;
+  --color-black-80: #373f4e;
+  --color-black-70: #4e576a;
+  --color-black-60: #667085;
+  --color-white-100: #ffffff;
+  --color-white-90: #f0f1f5;
+  --color-white-80: #e0e4eb;
+  --color-white-70: #d1d6e0;
+  --color-white-60: #bfc6d4;
+
+  /* accents */
+  --color-accent: #f5a524;
+  --color-accent-glow: #ffc866;
+  --color-accent-deep: #b8741a;
+  --color-cool: #5eead4;
+
+  /* semantic */
+  --color-bg: var(--color-black-100);
+  --color-surface: var(--color-black-90);
+  --color-border: var(--color-black-80);
+  --color-header: var(--color-white-100);
+  --color-body: var(--color-white-80);
+  --color-muted: var(--color-white-60);
+
+  /* fonts */
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Manrope Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-header);
+  letter-spacing: -0.02em;
+}
