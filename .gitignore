@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+.playwright-mcp
 *.local
 .DS_Store
 Thumbs.db
