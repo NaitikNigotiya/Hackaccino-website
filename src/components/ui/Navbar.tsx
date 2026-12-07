@@ -1,21 +1,12 @@
 import type { MouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { scrollToTarget, scrollToTopImmediate } from '../../hooks/useSmoothScroll';
+import { scrollToTopImmediate } from '../../hooks/useSmoothScroll';
 
-const SECTION_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Tracks', href: '#tracks' },
-  { label: 'Timeline', href: '#timeline' },
-  { label: 'FAQ', href: '#faq' },
+const NAV_ITEMS = [
+  { label: 'About', to: '/about' },
+  { label: 'Baristas', to: '/baristas' },
+  { label: 'Sponsors', to: '/sponsors' },
 ] as const;
-
-function handleSectionClick(event: MouseEvent<HTMLAnchorElement>, href: string, isHome: boolean) {
-  if (!isHome || !href.startsWith('#')) return;
-  const target = document.getElementById(href.slice(1));
-  if (!target) return;
-  event.preventDefault();
-  scrollToTarget(href);
-}
 
 export function BrandMark({ className = 'shrink-0 text-silver' }: { className?: string }) {
   return (
@@ -80,14 +71,28 @@ export function BrandLogo() {
 }
 
 export function Navbar({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
   const visibilityClass = alwaysVisible ? '' : 'nav invisible opacity-0';
 
-  const getBaristasClass = (base: string, isActive: boolean) =>
+  const getRouteLinkClass = (base: string, isActive: boolean) =>
     isActive
       ? `${base} relative text-[#F5A524] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-1 after:h-[2px] after:bg-[#F5A524]`
       : `${base} text-silver hover:text-white-100`;
+
+  const renderNavItems = (sizeClass: string) =>
+    NAV_ITEMS.map((item) => (
+      <NavLink
+        key={item.label}
+        to={item.to}
+        className={({ isActive }) =>
+          getRouteLinkClass(
+            `font-sans ${sizeClass} font-normal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A524]`,
+            isActive
+          )
+        }
+      >
+        {item.label}
+      </NavLink>
+    ));
 
   return (
     <div
@@ -102,38 +107,7 @@ export function Navbar({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
           aria-label="Primary"
           className="pointer-events-auto hidden items-center gap-8 justify-self-center sm:flex"
         >
-          {SECTION_LINKS.map((link) =>
-            isHome ? (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleSectionClick(e, link.href, isHome)}
-                className="font-sans text-[13px] font-normal text-silver transition-colors duration-200 hover:text-white-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A524]"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                to={`/${link.href}`}
-                className="font-sans text-[13px] font-normal text-silver transition-colors duration-200 hover:text-white-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A524]"
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-
-          <NavLink
-            to="/baristas"
-            className={({ isActive }) =>
-              getBaristasClass(
-                'font-sans text-[13px] font-normal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A524]',
-                isActive
-              )
-            }
-          >
-            Baristas
-          </NavLink>
+          {renderNavItems('text-[13px]')}
         </nav>
 
         <div className="pointer-events-auto justify-self-end">
@@ -150,38 +124,7 @@ export function Navbar({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
         aria-label="Primary Mobile"
         className="pointer-events-auto mt-4 flex items-center gap-5 sm:hidden"
       >
-        {SECTION_LINKS.map((link) =>
-          isHome ? (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleSectionClick(e, link.href, isHome)}
-              className="font-sans text-xs font-normal text-silver transition-colors duration-200 hover:text-white-100"
-            >
-              {link.label}
-            </a>
-          ) : (
-            <Link
-              key={link.label}
-              to={`/${link.href}`}
-              className="font-sans text-xs font-normal text-silver transition-colors duration-200 hover:text-white-100"
-            >
-              {link.label}
-            </Link>
-          )
-        )}
-
-        <NavLink
-          to="/baristas"
-          className={({ isActive }) =>
-            getBaristasClass(
-              'font-sans text-xs font-normal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A524]',
-              isActive
-            )
-          }
-        >
-          Baristas
-        </NavLink>
+        {renderNavItems('text-xs')}
       </nav>
     </div>
   );
